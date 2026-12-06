@@ -1,55 +1,58 @@
 {
-  "name": "quickocr",
-  "version": "1.0.0",
-  "description": "Select any area on screen and extract text instantly using local OCR. Privacy-first: all processing happens on your device.",
+  "name": "log-lens",
+  "version": "1.1.0",
+  "description": "Log Lens captures, redacts, reviews, screenshots, emails and exports extension and page error logs. Private by default, no analytics.",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
-    "build": "vite build && node scripts/post-build.js",
-    "dev": "vite build --watch",
-    "pack": "node scripts/pack.js"
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build --emptyOutDir && vite build --config vite.content.config.ts && vite build --config vite.mainworld.config.ts && node scripts/post-build.mjs && node scripts/verify-dist.mjs",
+    "build:dist": "pnpm build",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "typecheck": "tsc --noEmit --noUnusedLocals --noUnusedParameters",
+    "test": "node scripts/run-tests.mjs",
+    "test:e2e": "playwright test",
+    "test:all": "pnpm test && pnpm build && pnpm test:e2e",
+    "verify:dist": "node scripts/verify-dist.mjs",
+    "zip": "pnpm build && node scripts/pack.mjs",
+    "package:extension": "pnpm zip",
+    "icons": "node scripts/generate-icons.mjs",
+    "docs:images": "node scripts/capture-docs.mjs"
   },
   "keywords": [
     "chrome-extension",
-    "ocr",
-    "optical-character-recognition",
-    "text-extraction",
-    "text-recognition",
-    "image-to-text",
-    "screen-capture",
-    "screenshot-ocr",
-    "copy-text",
-    "extract-text",
-    "text-scanner",
-    "document-scanner",
+    "manifest-v3",
+    "error-logging",
+    "error-tracking",
+    "debugging",
+    "developer-tools",
+    "observability",
+    "log-viewer",
+    "redaction",
     "privacy",
-    "offline",
-    "local-processing",
-    "no-cloud",
-    "tesseract",
-    "tesseract-ocr",
-    "browser-extension",
-    "productivity",
-    "accessibility",
-    "screen-reader",
-    "clipboard",
-    "context-menu"
+    "no-analytics",
+    "screenshot",
+    "export",
+    "side-panel"
   ],
-  "author": "Rajat Malik",
+  "author": "Log Lens contributors",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git https://github.com/malikrajat/quickocr.git"
+    "url": "https://github.com/malikrajat/log-lens.git"
   },
   "packageManager": "pnpm@10.11.1",
-  "dependencies": {
-    "localforage": "^1.10.0",
-    "tesseract.js": "5.1.1"
-  },
   "devDependencies": {
+    "@biomejs/biome": "^2.5.14",
+    "@playwright/test": "^1.65.0",
     "@types/chrome": "^0.1.29",
     "@types/node": "^24.10.1",
-    "rollup": "^4.53.2",
     "typescript": "^5.9.3",
     "vite": "^7.2.2"
   }
