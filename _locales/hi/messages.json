@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "QuickOCR - क्षेत्र चुनें और टेक्स्ट ऑफ़लाइन पढ़ें"
+  },
+  "extDescription": {
+    "message": "स्क्रीन पर कोई भी क्षेत्र चुनें और टेक्स्ट तुरंत कॉपी करें। पूरी तरह ऑफ़लाइन OCR – कोई अपलोड नहीं, खाता नहीं, ट्रैकिंग नहीं।"
+  },
+  "actionTitle": {
+    "message": "QuickOCR - पढ़ने के लिए क्षेत्र चुनें (Alt+Shift+O)"
+  },
+  "cmdStartSelection": {
+    "message": "OCR के लिए क्षेत्र चुनना शुरू करें"
+  },
+  "cmdCaptureWindow": {
+    "message": "दिखाई दे रही विंडो पढ़ें"
+  },
+  "cmdCapturePage": {
+    "message": "पूरा पेज पढ़ें"
+  },
+  "cmdCaptureAreas": {
+    "message": "कई क्षेत्र चुनें और उन्हें एक साथ पढ़ें"
+  }
+}

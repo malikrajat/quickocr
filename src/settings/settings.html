@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title data-i18n="settings.docTitle">QuickOCR · Settings</title>
+  <style>
+    :root {
+      --bg: #f4f5f9;
+      --surface: #ffffff;
+      --surface-2: #f7f8fb;
+      --ink: #0f172a;
+      --muted: #5b6475;
+      --line: rgba(15, 23, 42, 0.09);
+      --field: #ffffff;
+      --field-line: #d5dae3;
+      --accent: #5b5cf0;
+      --accent-strong: #4a4bd6;
+      --accent-soft: #eceefe;
+      --sponsor: #bf3989;
+      --sponsor-strong: #a62d77;
+      --ok-bg: #e7f8ee;
+      --ok-ink: #14532d;
+      --ok-dot: #16a34a;
+      --warn-bg: #fff4d6;
+      --warn-ink: #8a4b00;
+      --warn-dot: #d97706;
+      --danger-bg: #fdecec;
+      --danger-ink: #b42318;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+      --radius: 16px;
+      --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI Variable", "Segoe UI", Roboto, "Noto Sans Devanagari", "Nirmala UI", sans-serif;
+      --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b0f17;
+        --surface: #121826;
+        --surface-2: #0e1420;
+        --ink: #e7ebf3;
+        --muted: #98a2b3;
+        --line: rgba(148, 163, 184, 0.14);
+        --field: #0e1420;
+        --field-line: #2a3445;
+        --accent: #7c7dff;
+        --accent-strong: #9596ff;
+        --accent-soft: rgba(124, 125, 255, 0.14);
+        --ok-bg: rgba(34, 197, 94, 0.12);
+        --ok-ink: #86efac;
+        --ok-dot: #22c55e;
+        --warn-bg: rgba(245, 158, 11, 0.12);
+        --warn-ink: #fcd34d;
+        --warn-dot: #f59e0b;
+        --danger-bg: rgba(239, 68, 68, 0.12);
+        --danger-ink: #fca5a5;
+        --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 12px 32px -14px rgba(0, 0, 0, 0.6);
+      }
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { background: var(--bg); }
+    body {
+      font: 400 14px/1.55 var(--font);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 40px 20px 64px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 16px; }
+
+    header { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; }
+    .mark {
+      width: 44px; height: 44px; flex: none; border-radius: 13px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, #8b8cff, var(--accent));
+      color: #fff; box-shadow: 0 8px 20px -8px var(--accent);
+    }
+    .mark svg { width: 22px; height: 22px; }
+    header h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    header p { color: var(--muted); font-size: 13.5px; }
+    .badge {
+      margin-left: auto; font-size: 11.5px; font-weight: 600; white-space: nowrap;
+      padding: 5px 10px; border-radius: 999px; background: var(--ok-bg); color: var(--ok-ink);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .badge::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--ok-dot); }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 22px 24px; box-shadow: var(--shadow);
+    }
+    .card-head { margin-bottom: 16px; }
+    .card h2 { font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }
+    .card .hint { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+
+    .grid-2 { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .field { display: grid; gap: 6px; align-content: start; }
+    .field label, .field .label { font-weight: 600; font-size: 13px; }
+    .field .note { color: var(--muted); font-size: 12px; }
+    select, input[type="number"], input[type="text"] {
+      width: 100%; height: 40px; padding: 0 12px; border-radius: 10px;
+      border: 1px solid var(--field-line); background: var(--field); color: var(--ink);
+      font: inherit; appearance: auto;
+    }
+    select:focus-visible, input:focus-visible, button:focus-visible, .link-btn:focus-visible, .switch input:focus-visible + .track {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
+
+    .switches { display: grid; gap: 4px; margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+    .switches.plain { margin-top: 0; border-top: 0; padding-top: 0; }
+    .field + .switches { margin-top: 18px; }
+    .accent-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+    .accent-swatch {
+      display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 12px 0 8px;
+      border-radius: 999px; border: 1px solid var(--field-line); background: var(--field); color: var(--ink);
+      font: 600 12.5px var(--font); cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease;
+    }
+    .accent-swatch:hover { border-color: var(--accent); }
+    .accent-swatch[aria-pressed="true"] {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent);
+    }
+    .accent-dot { width: 16px; height: 16px; border-radius: 50%; flex: none; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35); }
+    .rules-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+    .rules-row .field { flex: 1 1 170px; }
+    .rules-row .field.mode { flex: 1 1 210px; }
+    .rules-list { list-style: none; display: grid; gap: 8px; margin: 14px 0 0; padding: 0; }
+    .rule-item {
+      display: flex; align-items: center; gap: 10px; padding: 9px 10px 9px 14px;
+      border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); font-size: 13px;
+    }
+    .rule-host { font-weight: 650; font-family: var(--mono); font-size: 12.5px; overflow-wrap: anywhere; }
+    .rule-mode { color: var(--muted); font-size: 12px; flex: 1; min-width: 0; }
+    .rule-remove {
+      height: 28px; padding: 0 10px; border-radius: 8px; background: transparent; color: var(--danger-ink);
+      border: 1px solid transparent; font: 600 12px var(--font); cursor: pointer;
+    }
+    .rule-remove:hover { background: var(--danger-bg); }
+    .rules-empty { color: var(--muted); font-size: 12.5px; margin-top: 12px; }
+    .rules-empty[hidden] { display: none; }
+    .engine-load { margin-top: 10px; color: var(--muted); font-size: 12.5px; }
+    .link-btn {
+      display: inline-flex; align-items: center; justify-content: center; height: 40px; padding: 0 16px;
+      border-radius: 10px; border: 1px solid var(--field-line); background: transparent; color: var(--ink);
+      font: 600 13.5px var(--font); text-decoration: none; white-space: nowrap; cursor: pointer;
+    }
+    .link-btn:hover { background: var(--surface-2); }
+    .hidden-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+    /* ---- About the developer ---- */
+    .about-card { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 7%, var(--surface)), var(--surface) 70%); }
+    .about-head { display: flex; align-items: flex-start; gap: 14px; flex-wrap: wrap; }
+    .avatar {
+      width: 56px; height: 56px; flex: none; border-radius: 16px; display: grid; place-items: center;
+      background: linear-gradient(135deg, #1e293b, #0f172a); color: #fff;
+      font: 800 19px var(--font); letter-spacing: 0.02em;
+      box-shadow: 0 8px 20px -8px rgba(15, 23, 42, 0.5), inset 0 0 0 2px color-mix(in srgb, var(--accent) 65%, transparent);
+    }
+    .about-identity { flex: 1 1 240px; min-width: 0; }
+    .about-eyebrow {
+      display: block; font-size: 11px; font-weight: 700; letter-spacing: .08em;
+      text-transform: uppercase; color: var(--accent-strong); margin-bottom: 2px;
+    }
+    .about-identity h2 { font-size: 20px; font-weight: 750; letter-spacing: -0.02em; }
+    .about-role { font-size: 13.5px; font-weight: 600; margin-top: 2px; }
+    .about-location { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .about-portfolio { flex: none; height: 34px; padding: 0 12px; font-size: 12.5px; }
+    .about-bio { margin-top: 14px; font-size: 13.5px; line-height: 1.6; }
+    .about-note { margin-top: 8px; font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+    .about-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin-top: 14px; }
+    .about-stat { padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+    .about-stat b { display: block; font-size: 19px; font-weight: 750; letter-spacing: -0.02em; color: var(--accent-strong); line-height: 1.2; }
+    .about-stat span { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+    .about-focus, .about-links { margin-top: 14px; display: grid; gap: 6px; }
+    .about-focus .label, .about-links .label {
+      font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+    }
+    .about-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .about-chip { font-size: 11.5px; font-weight: 550; padding: 4px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong); }
+    .about-link-row { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; }
+    .about-link-row a { color: var(--accent-strong); font-weight: 600; text-decoration: none; }
+    .about-link-row a:hover { text-decoration: underline; }
+    .about-support {
+      margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px 16px; flex-wrap: wrap;
+    }
+    .about-support-copy { flex: 1 1 300px; min-width: 0; display: grid; gap: 3px; }
+    .about-support-copy .label {
+      font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted);
+    }
+    .about-support-note { font-size: 12.5px; line-height: 1.55; color: var(--muted); }
+    .link-btn.sponsor-btn {
+      gap: 7px; background: var(--sponsor); color: #fff; border-color: transparent;
+      box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--sponsor) 80%, transparent);
+    }
+    .link-btn.sponsor-btn:hover { background: var(--sponsor-strong); color: #fff; }
+    .link-btn.sponsor-btn svg { width: 15px; height: 15px; flex: none; fill: currentColor; }
+    .switch {
+      display: flex; align-items: center; gap: 14px; padding: 10px 0; cursor: pointer;
+    }
+    .switch + .switch { border-top: 1px dashed var(--line); }
+    .switch .copy { flex: 1; min-width: 0; }
+    .switch .copy b { display: block; font-weight: 600; font-size: 13.5px; }
+    .switch .copy small { display: block; color: var(--muted); font-size: 12px; }
+    .switch input { position: absolute; opacity: 0; pointer-events: none; }
+    .track {
+      position: relative; width: 40px; height: 24px; flex: none; border-radius: 999px;
+      background: var(--field-line); transition: background .2s ease;
+    }
+    .track::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%;
+      background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s ease;
+    }
+    .switch input:checked + .track { background: var(--accent); }
+    .switch input:checked + .track::after { transform: translateX(16px); }
+
+    .lang-row { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+    .lang-row .field { flex: 1 1 260px; }
+
+    .status {
+      display: flex; align-items: flex-start; gap: 10px; margin-top: 14px;
+      font-size: 13px; padding: 11px 14px; border-radius: 12px;
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--line);
+    }
+    .status::before {
+      content: ""; width: 8px; height: 8px; margin-top: 6px; flex: none; border-radius: 50%; background: currentColor;
+    }
+    .status.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: transparent; }
+    .status.ok::before { background: var(--ok-dot); }
+    .status.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: transparent; }
+    .status.warn::before { background: var(--warn-dot); }
+
+    button {
+      font: 600 13.5px var(--font); height: 40px; padding: 0 16px; border: 0; border-radius: 10px;
+      cursor: pointer; transition: background .15s ease, transform .05s ease;
+      white-space: nowrap;
+    }
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: .55; cursor: default; }
+    .primary { background: var(--accent); color: #fff; }
+    .primary:hover:not(:disabled) { background: var(--accent-strong); }
+    .soft { background: var(--accent-soft); color: var(--accent-strong); }
+    .soft:hover:not(:disabled) { filter: brightness(.97); }
+    .ghost { background: transparent; color: var(--ink); border: 1px solid var(--field-line); }
+    .ghost:hover:not(:disabled) { background: var(--surface-2); }
+    .danger { background: transparent; color: var(--danger-ink); border: 1px solid transparent; }
+    .danger:hover:not(:disabled) { background: var(--danger-bg); }
+
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+    .actions .spacer { flex: 1; }
+
+    .shortcuts { display: flex; flex-wrap: wrap; gap: 12px 20px; color: var(--muted); font-size: 12.5px; }
+    .shortcuts span { display: inline-flex; align-items: center; gap: 6px; }
+    .shortcuts .shortcuts-note { flex-basis: 100%; font-size: 12px; }
+    kbd {
+      font: 600 11.5px var(--mono); padding: 2px 7px; border-radius: 6px;
+      background: var(--surface-2); border: 1px solid var(--field-line); border-bottom-width: 2px; color: var(--ink);
+    }
+    footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 6px; }
+    footer a { color: var(--accent-strong); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 12px);
+      background: var(--ink); color: var(--surface); padding: 11px 18px; border-radius: 12px;
+      font-size: 13px; font-weight: 550; box-shadow: 0 12px 30px rgba(0,0,0,.25);
+      opacity: 0; transition: opacity .25s ease, transform .25s ease; pointer-events: none; z-index: 50;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+    .field-error { color: var(--danger-ink); font-size: 12px; min-height: 0; }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    @media (max-width: 520px) {
+      body { padding: 24px 14px 48px; }
+      .card { padding: 18px; }
+      .badge { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/>
+          <path d="M8 12h8"/>
+        </svg>
+      </div>
+      <div>
+        <h1>QuickOCR</h1>
+        <p data-i18n="settings.tagline">Select any area and copy its text. Reads on your device, no uploads.</p>
+      </div>
+      <span class="badge" data-i18n="settings.badgeOffline">Works offline</span>
+    </header>
+
+    <section class="card about-card" aria-labelledby="about-title" data-quickocr-about="developer">
+      <div class="about-head">
+        <div class="avatar" aria-hidden="true">RM</div>
+        <div class="about-identity">
+          <span class="about-eyebrow" data-i18n="about.title">About the developer</span>
+          <h2 id="about-title">Rajat Malik</h2>
+          <p class="about-role" data-i18n="about.role">Senior Lead Software Engineer at Siemens · Frontend Architect &amp; Engineering Lead</p>
+          <p class="about-location" data-i18n="about.location">Gurgaon, India · Open to senior / lead frontend roles</p>
+        </div>
+        <a class="link-btn about-portfolio" href="https://rajatmalik.dev/" target="_blank" rel="noreferrer">rajatmalik.dev ↗</a>
+      </div>
+      <p class="about-bio" data-i18n="about.bio">Frontend architect and lead engineer with 15+ years of building large-scale web products for enterprise, energy, telecom and fintech teams — the last 6+ years at Siemens, before that at HCL and Siemens Energy. I turn complex enterprise problems into fast, accessible products people enjoy using, and I lead the teams that ship them.</p>
+      <p class="about-note" data-i18n="about.builderNote">QuickOCR is one of the 3 Chrome extensions, 18 npm packages and 30+ open-source projects I have designed, built and shipped — with the same care for privacy, performance and accessibility as my enterprise work.</p>
+      <div class="about-stats">
+        <div class="about-stat"><b>15+</b><span data-i18n="about.stat.years">years shipping products</span></div>
+        <div class="about-stat"><b>6+</b><span data-i18n="about.stat.siemens">years at Siemens</span></div>
+        <div class="about-stat"><b>30+</b><span data-i18n="about.stat.opensource">open-source projects</span></div>
+        <div class="about-stat"><b>10</b><span data-i18n="about.stat.products">live products built &amp; run</span></div>
+      </div>
+      <div class="about-focus">
+        <span class="label" data-i18n="about.focusLabel">Focus areas</span>
+        <div class="about-chips">
+          <span class="about-chip" data-i18n="about.focus.stack">Angular · React · TypeScript</span>
+          <span class="about-chip" data-i18n="about.focus.architecture">Frontend architecture &amp; micro-frontends</span>
+          <span class="about-chip" data-i18n="about.focus.performance">Web performance &amp; Core Web Vitals</span>
+          <span class="about-chip" data-i18n="about.focus.accessibility">Accessibility (WCAG 2.2) &amp; design systems</span>
+          <span class="about-chip" data-i18n="about.focus.ai">AI-assisted engineering</span>
+        </div>
+      </div>
+      <div class="about-links">
+        <span class="label" data-i18n="about.linksLabel">Find me online</span>
+        <div class="about-link-row">
+          <a href="https://rajatmalik.dev/" target="_blank" rel="noreferrer">rajatmalik.dev</a>
+          <a href="https://github.com/malikrajat" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/sponsors/malikrajat" target="_blank" rel="noreferrer">GitHub Sponsors</a>
+          <a href="https://www.linkedin.com/in/errajatmalik/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://twitter.com/er_rajatmalik" target="_blank" rel="noreferrer">X / Twitter</a>
+          <a href="https://medium.com/@codewithrajat" target="_blank" rel="noreferrer">Medium</a>
+        </div>
+      </div>
+      <div class="about-support">
+        <div class="about-support-copy">
+          <span class="label" data-i18n="about.supportLabel">Support QuickOCR</span>
+          <p class="about-support-note" data-i18n="about.supportNote">QuickOCR is free and open source, with no ads or tracking. If it saves you time, you can sponsor its maintenance on GitHub Sponsors.</p>
+        </div>
+        <a class="link-btn sponsor-btn" href="https://github.com/sponsors/malikrajat" target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-10-9.3C.3 8.2 2.2 4.5 5.6 4.5c1.9 0 3.4 1 4.4 2.5 1-1.5 2.5-2.5 4.4-2.5 3.4 0 5.3 3.7 3.6 7.2C19.5 16.4 12 21 12 21z"/></svg>
+          <span data-i18n="about.sponsor">Sponsor on GitHub</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="interface-title">
+      <div class="card-head">
+        <h2 id="interface-title" data-i18n="settings.interface.title">Interface language</h2>
+        <p class="hint" data-i18n="settings.interface.hint">Choose the language for QuickOCR’s menus and buttons. More languages can be added easily.</p>
+      </div>
+      <div class="lang-row">
+        <div class="field">
+          <label for="uiLanguage" data-i18n="settings.interface.label">Language</label>
+          <select id="uiLanguage"></select>
+          <p class="note" data-i18n="settings.interface.note">Text recognition has its own language setting below.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="appearance-title">
+      <div class="card-head">
+        <h2 id="appearance-title" data-i18n="settings.appearance.title">Look and feel</h2>
+        <p class="hint" data-i18n="settings.appearance.hint">Choose how the overlay looks on top of pages. Changes apply the next time QuickOCR opens.</p>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="overlayTheme" data-i18n="settings.appearance.themeLabel">Overlay theme</label>
+          <select id="overlayTheme">
+            <option value="page" data-i18n="settings.appearance.themePage">Follow the page</option>
+            <option value="light" data-i18n="settings.appearance.themeLight">Light</option>
+            <option value="dark" data-i18n="settings.appearance.themeDark">Dark</option>
+          </select>
+          <p class="note" data-i18n="settings.appearance.themeNote">“Follow the page” picks a light or dark overlay from the page’s own background.</p>
+        </div>
+        <div class="field">
+          <label for="compactCard" data-i18n="settings.appearance.compactLabel">Result card size</label>
+          <select id="compactCard">
+            <option value="auto" data-i18n="settings.appearance.compactAuto">Compact on small windows</option>
+            <option value="always" data-i18n="settings.appearance.compactAlways">Always compact</option>
+            <option value="off" data-i18n="settings.appearance.compactOff">Full size</option>
+          </select>
+          <p class="note" data-i18n="settings.appearance.compactNote">Compact mode tightens paddings and text so the card fits small browser windows.</p>
+        </div>
+      </div>
+      <div class="field" style="margin-top: 16px">
+        <span class="label" id="accentLabel" data-i18n="settings.appearance.accentLabel">Accent colour</span>
+        <div class="accent-swatches" id="accentSwatches" role="group" aria-labelledby="accentLabel"></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="capture-title">
+      <div class="card-head">
+        <h2 id="capture-title" data-i18n="settings.capture.title">Capture</h2>
+        <p class="hint" data-i18n="settings.capture.hint">Fewest clicks: drag over text and it is read and copied. Changes apply on your next selection.</p>
+      </div>
+      <div class="field">
+        <label for="snapMode" data-i18n="settings.snap.label">Snap to text</label>
+        <select id="snapMode">
+          <option value="off" data-i18n="settings.snap.off">Off</option>
+          <option value="lines" data-i18n="settings.snap.lines">Text lines</option>
+          <option value="blocks" data-i18n="settings.snap.blocks">Text blocks</option>
+        </select>
+        <p class="note" data-i18n="settings.snap.note">Selection edges jump to the page’s text lines or paragraph blocks. Hold Alt while dragging to bypass.</p>
+      </div>
+      <div class="switches">
+        <label class="switch" for="autoRead">
+          <span class="copy">
+            <b data-i18n="settings.autoRead.title">Read as soon as I release the mouse</b>
+            <small data-i18n="settings.autoRead.desc">Drag over text and the result appears at once. Turn off to read with Enter or the Read text button.</small>
+          </span>
+          <input type="checkbox" id="autoRead">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+        <label class="switch" for="autoCopy">
+          <span class="copy">
+            <b data-i18n="settings.autoCopy.title">Copy the result to the clipboard</b>
+            <small data-i18n="settings.autoCopy.desc">Paste straight away. Ctrl+Enter copies your edited text and closes the result.</small>
+          </span>
+          <input type="checkbox" id="autoCopy">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+        <label class="switch" for="rememberSelection">
+          <span class="copy">
+            <b data-i18n="settings.remember.title">Remember the last selection on each page</b>
+            <small data-i18n="settings.remember.desc">When you reopen QuickOCR on a page, the last box is already in place: press Enter to read that spot again.</small>
+          </span>
+          <input type="checkbox" id="rememberSelection">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+        <label class="switch" for="showMagnifier">
+          <span class="copy">
+            <b data-i18n="settings.loupe.title">Magnifier loupe while selecting</b>
+            <small data-i18n="settings.loupe.desc">Shows a zoomed view with coordinates under the cursor for pixel-precise corners.</small>
+          </span>
+          <input type="checkbox" id="showMagnifier">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+        <label class="switch" for="translationOptIn">
+          <span class="copy">
+            <b data-i18n="settings.translate.title">Online translation (opt-in)</b>
+            <small data-i18n="settings.translate.desc">Off by default. When enabled and you click Translate in the result card, that text is sent to Google Translate. Nothing is sent unless you ask for it.</small>
+          </span>
+          <input type="checkbox" id="translationOptIn">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="quality-title">
+      <div class="card-head">
+        <h2 id="quality-title" data-i18n="settings.quality.title">Reading quality</h2>
+        <p class="hint" data-i18n="settings.quality.hint">Applied to every capture before the text is read. Auto-detect handles most screens and photos.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="documentProfile" data-i18n="settings.profile.label">Content type</label>
+          <select id="documentProfile">
+            <option value="auto" data-i18n="settings.profile.auto">Auto-detect (recommended)</option>
+            <option value="document" data-i18n="settings.profile.document">Printed page or article</option>
+            <option value="screenshot" data-i18n="settings.profile.screenshot">App UI, slides or web page</option>
+            <option value="handwriting" data-i18n="settings.profile.handwriting">Handwritten or sparse notes</option>
+            <option value="code" data-i18n="settings.profile.code">Code, terminal or logs</option>
+          </select>
+          <p class="note" data-i18n="settings.profile.note">Sets how Tesseract looks for lines: sparse layouts for notes, monospace for code.</p>
+        </div>
+
+        <div class="field">
+          <label for="layoutPreset" data-i18n="settings.layout.label">Line layout</label>
+          <select id="layoutPreset">
+            <option value="balanced" data-i18n="settings.layout.balanced">Balanced: keep paragraphs</option>
+            <option value="compact" data-i18n="settings.layout.compact">Compact: join wrapped lines</option>
+            <option value="verbatim" data-i18n="settings.layout.verbatim">Verbatim: keep columns and indents</option>
+          </select>
+          <p class="note" data-i18n="settings.layout.note">Verbatim keeps tables and aligned code; balanced suits prose.</p>
+        </div>
+      </div>
+
+      <div class="switches">
+        <label class="switch" for="autoEnhance">
+          <span class="copy">
+            <b data-i18n="settings.autoEnhance.title">Enhance automatically</b>
+            <small data-i18n="settings.autoEnhance.desc">Scales small text up, stretches faded contrast, and flips light-on-dark captures. Recommended.</small>
+          </span>
+          <input type="checkbox" id="autoEnhance">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+        <label class="switch" for="sharpen">
+          <span class="copy">
+            <b data-i18n="settings.sharpen.title">Sharpen soft captures</b>
+            <small data-i18n="settings.sharpen.desc">Helps out-of-focus screenshots and video frames. Can add noise to crisp text.</small>
+          </span>
+          <input type="checkbox" id="sharpen">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+        <label class="switch" for="binarize">
+          <span class="copy">
+            <b data-i18n="settings.binarize.title">Force black and white</b>
+            <small data-i18n="settings.binarize.desc">Strong threshold for photos of paper. Hurts coloured interface text.</small>
+          </span>
+          <input type="checkbox" id="binarize">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+        <label class="switch" for="grayscale">
+          <span class="copy">
+            <b data-i18n="settings.grayscale.title">Work in greyscale</b>
+            <small data-i18n="settings.grayscale.desc">Removes colour noise before reading. Usually a small accuracy gain.</small>
+          </span>
+          <input type="checkbox" id="grayscale">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+        <label class="switch" for="contrastStretch">
+          <span class="copy">
+            <b data-i18n="settings.contrastStretch.title">Boost faded text</b>
+            <small data-i18n="settings.contrastStretch.desc">Stretches washed-out greys to full black and white range.</small>
+          </span>
+          <input type="checkbox" id="contrastStretch">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+        <label class="switch" for="preserveInterwordSpaces">
+          <span class="copy">
+            <b data-i18n="settings.preserveSpaces.title">Keep word spacing</b>
+            <small data-i18n="settings.preserveSpaces.desc">Preserves gaps between columns so tables stay readable.</small>
+          </span>
+          <input type="checkbox" id="preserveInterwordSpaces">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="language-title">
+      <div class="card-head">
+        <h2 id="language-title" data-i18n="settings.language.title">Language</h2>
+        <p class="hint" data-i18n="settings.language.hint">English, German and Hindi are built in and never need the internet. Other languages download once, then work offline.</p>
+      </div>
+      <div class="lang-row">
+        <div class="field">
+          <label for="language" data-i18n="settings.language.label">Text language</label>
+          <select id="language"></select>
+        </div>
+        <button class="soft" id="downloadLanguageBtn" type="button">Download pack</button>
+      </div>
+      <div class="status" id="languageStatus" role="status">
+        <span id="languageStatusText" data-i18n="settings.language.checking">Checking installed language packs…</span>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="rules-title">
+      <div class="card-head">
+        <h2 id="rules-title" data-i18n="settings.rules.title">Per-site rules</h2>
+        <p class="hint" data-i18n="settings.rules.hint">Override capture behaviour for specific domains. Subdomains of a rule match too.</p>
+      </div>
+      <div class="rules-row">
+        <div class="field">
+          <label for="siteRuleHost" data-i18n="settings.rules.hostLabel">Website</label>
+          <input type="text" id="siteRuleHost" autocomplete="off" spellcheck="false" placeholder="example.com" data-i18n-placeholder="settings.rules.hostPlaceholder">
+        </div>
+        <div class="field mode">
+          <label for="siteRuleAction" data-i18n="settings.rules.modeLabel">Behaviour</label>
+          <select id="siteRuleAction">
+            <option value="autoCopy" data-i18n="settings.rules.mode.autoCopy">Always auto-copy</option>
+            <option value="noAutoCopy" data-i18n="settings.rules.mode.noAutoCopy">Never auto-copy</option>
+            <option value="disabled" data-i18n="settings.rules.mode.disabled">Never show the overlay</option>
+          </select>
+        </div>
+        <button class="soft" id="addSiteRuleBtn" type="button" data-i18n="settings.rules.add">Add rule</button>
+      </div>
+      <p class="field-error" id="siteRuleError" role="alert"></p>
+      <p class="rules-empty" id="siteRulesEmpty" data-i18n="settings.rules.empty">No per-site rules yet.</p>
+      <ul class="rules-list" id="siteRulesList"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="review-title">
+      <div class="card-head">
+        <h2 id="review-title" data-i18n="settings.confidence.title">Confidence</h2>
+        <p class="hint" data-i18n="settings.confidence.hint">Readings below this score get a warning, so a doubtful result never looks certain.</p>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="confidenceThreshold" data-i18n="settings.confidence.label">Flag readings below (%)</label>
+          <input type="number" id="confidenceThreshold" min="0" max="100" step="5" value="60" inputmode="numeric">
+          <p class="field-error" id="thresholdError" role="alert"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="engine-title">
+      <div class="card-head">
+        <h2 id="engine-title" data-i18n="settings.engine.title">Engine status</h2>
+        <p class="hint" data-i18n="settings.engine.hint">Recognition runs locally. See whether the OCR engine is warmed up and how long its first load took.</p>
+      </div>
+      <div class="status" id="engineWarmup" role="status">
+        <span id="engineWarmupText" data-i18n="settings.engine.loading">Checking engine status…</span>
+      </div>
+      <p class="engine-load" id="engineLoadText"></p>
+      <div class="actions">
+        <button class="ghost" id="refreshEngineBtn" type="button" data-i18n="settings.engine.refresh">Refresh status</button>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="data-title">
+      <div class="card-head">
+        <h2 id="data-title" data-i18n="settings.data.title">Your data</h2>
+        <p class="hint" data-i18n="settings.data.hint">Settings, language packs, site rules and (if enabled) history stay on this device. Nothing is uploaded.</p>
+      </div>
+      <div class="switches plain">
+        <label class="switch" for="historyEnabled">
+          <span class="copy">
+            <b data-i18n="settings.history.title">Local-only read history</b>
+            <small data-i18n="settings.history.desc">Keep the last 12 recognised texts on this device so a recent copy is one click away. Off by default; nothing is uploaded.</small>
+          </span>
+          <input type="checkbox" id="historyEnabled">
+          <span class="track" aria-hidden="true"></span>
+        </label>
+      </div>
+      <div class="actions">
+        <button class="ghost" id="resetBtn" type="button" data-i18n="settings.data.reset">Restore defaults</button>
+        <button class="ghost" id="clearCorrectionsBtn" type="button" data-i18n="settings.data.clearCorrections">Clear learned corrections</button>
+        <button class="ghost" id="clearHistoryBtn" type="button" data-i18n="settings.data.clearHistory">Clear history</button>
+        <button class="ghost" id="replayWalkthroughBtn" type="button" data-i18n="settings.data.replayWalkthrough">Show walkthrough again</button>
+        <span class="spacer"></span>
+        <button class="danger" id="clearDataBtn" type="button" data-i18n="settings.data.clear">Delete settings and packs</button>
+      </div>
+      <div class="actions">
+        <button class="ghost" id="exportSettingsBtn" type="button" data-i18n="settings.backup.export">Export settings</button>
+        <button class="ghost" id="importSettingsBtn" type="button" data-i18n="settings.backup.import">Import settings</button>
+        <a class="link-btn" id="openSetupTestLink" href="setup-test.html" target="_blank" rel="noreferrer" data-i18n="settings.backup.testSetup">Test my setup</a>
+        <input class="hidden-file" type="file" id="importSettingsFile" accept="application/json,.json">
+      </div>
+      <div class="status" id="storageStatus" role="status" aria-live="polite">
+        <span id="storageStatusText" data-i18n="settings.data.ready">Ready.</span>
+      </div>
+    </section>
+
+    <div class="shortcuts" aria-label="Keyboard shortcuts" data-i18n-aria-label="settings.shortcuts.aria">
+      <span><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> <span data-i18n="settings.shortcuts.start">start selection</span></span>
+      <span><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd> <span data-i18n="settings.shortcuts.window">read this window</span></span>
+      <span><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd> <span data-i18n="settings.shortcuts.page">read the full page</span></span>
+      <span><kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> <span data-i18n="settings.shortcuts.areas">select multiple areas</span></span>
+      <span><kbd>Enter</kbd> <span data-i18n="settings.shortcuts.read">read</span></span>
+      <span><kbd data-i18n="key.ctrl">Ctrl</kbd>+<kbd>Enter</kbd> <span data-i18n="settings.shortcuts.copyClose">copy and close</span></span>
+      <span><kbd>Esc</kbd> <span data-i18n="settings.shortcuts.esc">cancel or close</span></span>
+      <span><kbd>Arrows</kbd> <span data-i18n="settings.shortcuts.arrows">move the box</span></span>
+      <span><kbd data-i18n="key.ctrl">Ctrl</kbd>+<kbd>Arrows</kbd> <span data-i18n="settings.shortcuts.resize">resize the box</span></span>
+      <span><kbd>M</kbd> <span data-i18n="settings.shortcuts.multi">multi-area mode</span></span>
+      <span><kbd>S</kbd> <span data-i18n="settings.shortcuts.snap">cycle snapping</span></span>
+      <span class="shortcuts-note" data-i18n="settings.shortcuts.note">Suggested shortcuts. Change them at chrome://extensions/shortcuts.</span>
+    </div>
+
+    <footer>
+      <span data-i18n="settings.footer">Runs entirely in your browser</span> · <a href="privacy_policy.html" target="_blank" rel="noreferrer" data-i18n="settings.footer.privacy">Privacy policy</a><br>
+      <span data-i18n="footer.builtBy">Built by Rajat Malik</span> · <a href="https://rajatmalik.dev/" target="_blank" rel="noreferrer">rajatmalik.dev</a> · <a href="https://github.com/malikrajat" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://github.com/sponsors/malikrajat" target="_blank" rel="noreferrer">♥ <span data-i18n="footer.sponsor">Sponsor</span></a>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="settings.js"></script>
+</body>
+</html>

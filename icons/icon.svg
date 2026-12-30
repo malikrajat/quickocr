@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="14" y1="6" x2="114" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2F7BFF"/>
+      <stop offset="0.42" stop-color="#5654F2"/>
+      <stop offset="0.78" stop-color="#8A3DF5"/>
+      <stop offset="1" stop-color="#C13BF0"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(36 26) rotate(52) scale(80 66)">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.34"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="shade" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(106 114) rotate(-140) scale(76)">
+      <stop offset="0" stop-color="#1E1B4B" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#1E1B4B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="frame" x1="30" y1="34" x2="98" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <linearGradient id="spark" x1="92" y1="10" x2="116" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFF7C2"/>
+      <stop offset="1" stop-color="#FFD166"/>
+    </linearGradient>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#11103F" flood-opacity="0.35"/>
+    </filter>
+    <filter id="sparkGlow" x="-80%" y="-80%" width="260%" height="260%">
+      <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#FFE07A" flood-opacity="0.7"/>
+    </filter>
+  </defs>
+
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#bg)"/>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#glow)"/>
+  <rect x="6" y="6" width="116" height="116" rx="28" fill="url(#shade)"/>
+  <rect x="7" y="7" width="114" height="114" rx="27" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="2"/>
+
+  <!-- selection viewfinder corners -->
+  <g filter="url(#soft)" fill="none" stroke="url(#frame)" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 56 V34 H52"/>
+    <path d="M76 34 H98 V56"/>
+    <path d="M30 74 V96 H52"/>
+    <path d="M76 96 H98 V74"/>
+  </g>
+
+  <!-- lines of text being captured -->
+  <g filter="url(#soft)" fill="#FFFFFF">
+    <rect x="42" y="47" width="34" height="9" rx="4.5" opacity="0.95"/>
+    <rect x="42" y="60.5" width="44" height="9" rx="4.5"/>
+    <rect x="42" y="74" width="28" height="9" rx="4.5" opacity="0.82"/>
+  </g>
+
+  <!-- magic instant OCR sparkle -->
+  <g filter="url(#sparkGlow)">
+    <path d="M101 12 L105.8 22.2 L116 27 L105.8 31.8 L101 42 L96.2 31.8 L86 27 L96.2 22.2 Z" fill="url(#spark)"/>
+    <path d="M114 41 L116 45 L120 47 L116 49 L114 53 L112 49 L108 47 L112 45 Z" fill="#FFF1B8" opacity="0.95"/>
+  </g>
+</svg>

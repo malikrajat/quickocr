@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "QuickOCR - Select Area & Extract Text Offline"
+  },
+  "extDescription": {
+    "message": "Select any area on screen and copy the text instantly. Fully offline OCR - no uploads, no accounts, no tracking."
+  },
+  "actionTitle": {
+    "message": "QuickOCR - select an area to read (Alt+Shift+O)"
+  },
+  "cmdStartSelection": {
+    "message": "Start an OCR area selection"
+  },
+  "cmdCaptureWindow": {
+    "message": "Read the visible window"
+  },
+  "cmdCapturePage": {
+    "message": "Read the full page"
+  },
+  "cmdCaptureAreas": {
+    "message": "Select multiple areas and read them together"
+  }
+}

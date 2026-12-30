@@ -1,0 +1,23 @@
+{
+  "extName": {
+    "message": "QuickOCR – Bereich wählen, Text offline lesen"
+  },
+  "extDescription": {
+    "message": "Beliebigen Bildschirmbereich auswählen und Text sofort kopieren. Vollständig offline – kein Upload, kein Konto, kein Tracking."
+  },
+  "actionTitle": {
+    "message": "QuickOCR – Bereich zum Lesen auswählen (Alt+Umschalt+O)"
+  },
+  "cmdStartSelection": {
+    "message": "Bereich für die OCR auswählen"
+  },
+  "cmdCaptureWindow": {
+    "message": "Sichtbares Fenster lesen"
+  },
+  "cmdCapturePage": {
+    "message": "Ganze Seite lesen"
+  },
+  "cmdCaptureAreas": {
+    "message": "Mehrere Bereiche auswählen und zusammen lesen"
+  }
+}
