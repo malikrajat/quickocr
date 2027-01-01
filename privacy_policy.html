@@ -100,7 +100,7 @@
 <body>
   <div class="container">
     <h1>Privacy Policy</h1>
-    <p class="last-updated"><strong>Last Updated:</strong> December 15, 2026</p>
+    <p class="last-updated"><strong>Last Updated:</strong> January 1, 2027</p>
 
     <h2>Overview</h2>
     <p>QuickOCR is a privacy-first Chrome extension that extracts text from screen selections using Optical Character Recognition (OCR). We are committed to protecting your privacy and ensuring transparency about data handling.</p>
@@ -124,7 +124,7 @@
     <p>The extension stores minimal data in Chrome's local storage:</p>
     <ul>
       <li><strong>User Settings:</strong> OCR language, interface language, overlay theme and accent colour, compact-card mode, per-site rules (domains where auto-copy is overridden or the overlay is hidden), capture options (snapping, magnifier, remembered selection, auto-read, auto-copy), reading-quality options and confidence threshold</li>
-      <li><strong>Last Selection Box:</strong> The position and size of your last selection per page, so the same spot can be read again quickly. Only four numbers per page are stored; this can be turned off in settings</li>
+      <li><strong>Last Selection Box:</strong> The position, size and last-updated time of your last selection on each page, so the same spot can be read again quickly. This is kept for up to 80 recently used pages; the site path and selection box are not stored for a new page when "Remember the last selection on each page" is turned off</li>
       <li><strong>Read History (optional, off by default):</strong> Only when you enable "Local-only read history" does QuickOCR keep a short list of your last 12 recognised texts with time and confidence, so a recent copy is one click away. Turning the switch off deletes the stored history, and a clear-all button is always available</li>
       <li><strong>Learned Corrections:</strong> Word pairs you corrected in the result card (for example a misread word and its fix) so the same mistake is fixed automatically next time. They stay on this device and can be deleted in settings</li>
       <li><strong>Engine Timings:</strong> How long the first OCR engine load took and when it happened, shown in settings and in the "Test my setup" page</li>
@@ -132,6 +132,15 @@
       <li><strong>No Images:</strong> Captured screenshots and selections are never stored. The "Test my setup" page draws its sample images locally on a canvas inside the extension page</li>
       <li><strong>Settings Backups:</strong> Exporting settings creates a JSON file on your device; importing reads a file you choose. Neither operation uploads anything</li>
     </ul>
+
+    <h3>Chrome Web Store Data Categories</h3>
+    <p>For transparency, QuickOCR handles the following categories as defined by the Chrome Web Store. "Handles" includes data processed or stored only on the user's device:</p>
+    <ul>
+      <li><strong>Website content:</strong> The selected region of a page is captured and processed locally for OCR, and the recognised text is shown in the result card. Optional local read history stores recognised text. If online translation is enabled and the user clicks Translate, the text to translate is sent to Google Translate.</li>
+      <li><strong>Web history:</strong> To restore the last selection on a page, QuickOCR stores that page's origin and path together with the selection's position, size and last-updated time. This is kept in Chrome local storage for up to 80 recently used pages and can be turned off with "Remember the last selection on each page." Per-site rules are domains the user enters manually. QuickOCR does not request the Chrome history permission or read the browser's browsing history list.</li>
+      <li><strong>User activity:</strong> Selection rectangle geometry and timestamps are stored as part of remembered selections. If optional local history is enabled, recognised-text entries include a timestamp and confidence. QuickOCR does not log clicks, keystrokes, scrolling or general mouse activity, does not use analytics, and does not transmit this local activity data.</li>
+    </ul>
+    <p>All three categories are processed and stored locally as described above, except for recognised text sent to Google Translate only when the user enables online translation and clicks Translate. No category is sold, shared for advertising, or sent to the developer.</p>
 
     <h3>Language Pack Downloads</h3>
     <p>All recognition is local. A network request for an OCR language pack that is not built in happens only when you click "Download pack" in settings:</p>
@@ -166,7 +175,7 @@
     <p><strong>We do NOT request:</strong></p>
     <ul>
       <li>Access to all websites</li>
-      <li>Access to browsing history</li>
+      <li>Access to Chrome's browsing history list (the extension has no history permission)</li>
       <li>Access to personal data</li>
       <li>Access to any website content beyond the tab you are capturing</li>
     </ul>

@@ -1,0 +1,39 @@
+QuickOCR turns anything you can see on your screen into editable, copyable text. Select an area on a web page and QuickOCR reads it with OCR that runs entirely on your device. No uploads, no accounts, no tracking.
+
+HOW IT WORKS
+1. Click the QuickOCR icon or press Alt+Shift+O.
+2. Drag a rectangle around the text you want.
+3. Review the recognised text, edit it if needed, and copy or export it.
+
+WHAT YOU CAN DO
+• Select any screen area — Read text from articles, images, tables, code, forms and other content in Chrome where selecting text is not possible.
+• Capture more at once — Read the whole visible page, capture and stitch a scrolling page into one result, or select several areas and combine their text.
+• Snap to text lines and blocks — Selection edges can jump to the page's real text for a cleaner crop.
+• Use the keyboard only — Arrow keys create and move the selection, Ctrl+arrows resize it, and Enter reads and copies.
+• Fine-tune the result — Edit in place with undo/redo, live word and character counts, low-confidence highlights and an optional side-by-side image.
+• Copy and export your way — Copy as plain text, Markdown or one line; export to .txt, .md, .csv or .docx; or send to a note tab, email or clipboard manager.
+• Recognise tables and code — Format detection can turn tables into CSV or Markdown and code into a fenced block with a guessed language.
+• Work offline — English, German and Hindi OCR models are built in. Fifteen more languages can be downloaded once and then used offline. The interface is available in English, German and Hindi.
+• Improve difficult captures — Auto-enhancement, upscaling, contrast, sharpening and binarisation help with small, blurred or low-contrast text. You can also re-run a result with another content type or language.
+• Remember your place — QuickOCR can remember the last selection on each page so you can read the same spot again quickly.
+• Make it yours — Light, dark and follow-the-page themes, seven accent colours, compact results and reduced-motion support.
+• Check your setup — A built-in test page reads sample images and verifies OCR, clipboard, storage and shortcuts on your device.
+
+PRIVACY BY DESIGN
+• OCR runs locally in your browser with Tesseract.js and WebAssembly.
+• Screenshots and crops are not uploaded or saved.
+• No analytics, advertising, accounts or tracking.
+• History is optional, off by default and stored only on your device.
+• Network access is used only when you ask to download a language pack, or when you enable online translation and click Translate. When you use translation, the recognised text is sent to Google Translate; images are not.
+
+PERMISSIONS, EXPLAINED
+• activeTab and scripting let QuickOCR read the page area you choose after you activate it.
+• storage keeps your settings and optional local history.
+• clipboardWrite copies recognised text when you ask.
+• contextMenus and offscreen provide right-click capture and run OCR off-screen.
+• Host permissions are limited to language-pack download sources and Google Translate.
+
+QuickOCR is free and open source under the MIT license. It is built with Tesseract.js and Tesseract OCR.
+
+Source code, documentation and issue tracker:
+https://github.com/malikrajat/quickocr

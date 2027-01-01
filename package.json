@@ -12,7 +12,9 @@
     "test:e2e:features": "node tests/e2e/features-e2e.cjs",
     "test:e2e:results": "node tests/e2e/result-features-e2e.cjs",
     "test:e2e:look": "node tests/e2e/look-feel-e2e.cjs",
-    "pack": "node scripts/pack.js"
+    "pack": "node scripts/pack.js --build",
+    "pack:zip": "node scripts/pack.js --build --zip",
+    "pack:crx": "node scripts/pack.js --build --crx"
   },
   "keywords": [
     "chrome-extension",

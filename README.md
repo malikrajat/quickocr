@@ -52,8 +52,19 @@ pnpm test:e2e           # OCR accuracy + interaction checks in real Chromium
 pnpm test:e2e:features  # capture/selection checks (i18n, multi-area, snapping, loupe, page capture, de/hi OCR)
 pnpm test:e2e:results   # result card, formats/exports, translation, corrections, language override, re-read
 pnpm test:e2e:look      # themes, accents, compact, motion, walkthrough, cheat sheet, rules, backup, setup test, engine status
-pnpm pack               # zip dist/ for the Chrome Web Store
+pnpm run pack           # build, then create both ZIP and CRX in release/
+pnpm run pack:zip       # build, then create the Chrome Web Store ZIP only
+pnpm run pack:crx       # build, then create the signed CRX3 only
 ```
+
+The ZIP is ready for the Chrome Web Store. The CRX is signed with
+`keys/quickocr.pem`, which is generated on first use and ignored by Git. Keep
+that private key backed up and unchanged: it determines the extension ID and
+must sign every future update. Pass `--key <path>` to use another key, or run
+`node scripts/pack.js` to package the existing `dist/` without rebuilding.
+
+The ready-to-paste Chrome Web Store copy, 24-bit screenshots and promo tiles are
+in [store-listing/listing.md](store-listing/listing.md).
 
 The end-to-end tests need Playwright with its Chromium browser available; set
 `QUICKOCR_PLAYWRIGHT` to the Playwright module path if it is not found

@@ -5,6 +5,11 @@ node_modules/
 # Build output
 dist/
 *.zip
+*.crx
+
+# Packaged releases and CRX signing keys
+release/
+keys/*.pem
 
 # Logs
 *.log
@@ -37,3 +42,8 @@ test-images/
 .e2e-dist/
 .e2e-profile/
 .e2e-profile-debug/
+
+# Store screenshot capture scratch data
+.store-dist/
+.store-profile/
+store-listing/.raw/
